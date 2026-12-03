@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #243b55;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e1f5e8;
+            color: #18743b;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Marks Predictor</h1>
+
+    <p>Predict marks based on study hours</p>
+
+    <form method="POST">
+
+        <input
+            type="number"
+            name="study_hours"
+            placeholder="Enter study hours"
+            step="any"
+            min="0"
+            required
+        >
+
+        <button type="submit">Predict Marks</button>
+
+    </form>
+
+    {% if prediction is not none %}
+    <div class="result">
+        <h3>Prediction Result</h3>
+        Study Hours: {{ study_hours }} <br><br>
+        Predicted Marks: {{ prediction }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
